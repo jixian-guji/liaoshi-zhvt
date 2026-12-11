@@ -47,7 +47,7 @@ jobs = [
     ("liaoshi_%d_%s.pdf" % (no, stem), "册%s %s" % (CN[no - 1], name))
     for no, name, stem in [
         (1, "本紀", "benji"), (2, "志一", "zhi1"), (3, "志二", "zhi2"),
-        (4, "志三", "zhi3"), (5, "列傳一", "lie1"),
+        (4, "表",    "biao"), (5, "列傳一", "lie1"),
     ]
 ]
 

@@ -28,13 +28,14 @@ from ext_map_liaoshi import map_ext, fix_ocr  # noqa: E402
 
 VOLS = os.path.join(HERE, "vols.json")
 
-# ============ 一、五册配置 ============
+# ============ 一、五册配置（按实际 BU 边界对齐）============
+# BU 分界：本紀卷1-30 / 志卷31-62 / 表卷63-70 / 列傳卷71-116
 BOOKS = [
-    (1, "本紀",   list(range(1, 20)),     "liaoshi_1_benji"),
-    (2, "志一",   list(range(20, 41)),    "liaoshi_2_zhi1"),
-    (3, "志二",   list(range(41, 61)),    "liaoshi_3_zhi2"),
-    (4, "志三",   list(range(61, 86)),    "liaoshi_4_zhi3"),
-    (5, "列傳一", list(range(86, 117)),   "liaoshi_5_lie1"),
+    (1, "本紀",      list(range(1, 31)),    "liaoshi_1_benji"),
+    (2, "志一",      list(range(31, 46)),   "liaoshi_2_zhi1"),
+    (3, "志二",      list(range(46, 63)),   "liaoshi_3_zhi2"),
+    (4, "表",        list(range(63, 71)),   "liaoshi_4_biao"),
+    (5, "列傳一",    list(range(71, 117)),  "liaoshi_5_lie1"),
 ]
 
 # ============ 二、标点与字符处理 ============
