@@ -1,51 +1,47 @@
-# 《辽史》竖排全本
+# 辽史 · 竖排古籍排版工程
 
-元·脫脫等撰，一百一十六卷，竖排版全本，共五册。
+> 本仓库属 **[集贤古籍工程](https://github.com/jixian-guji)**（`jixian-guji` 组织）的成员工程之一。
+> 参与排版 / 验收 / 提交规范见 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [工程总览](README.md)。
 
-## 技术栈
+用 XeLaTeX + `xeCJK` + `flowfram` 排版的《辽史》竖排本（**116卷**）。成品为筒子页（双半叶）装帧风格：竖排右起、棕色版框与书口、书名章题合并于鱼尾下、钤印、句读圆圈。
 
-- XeLaTeX + xeCJK + flowfram（`zhvt-classic.cls`）竖排引擎
-- 维基文库底本（辽史/卷1-116）繁体白文 wikitext
-- opencc t2s 简体转换
-- 国网 sinology.cn 四库本系统证据源（扩展区字定字）
+## 成品（均在 `成品/`）
 
-## 册次
+| `成品/辽史.pdf` | 成品 PDF |
 
-| 册次 | 名称 | 卷次 | 字数 |
-|------|------|------|------|
-| 一 | 本紀 | 卷1–19 | 64,138 |
-| 二 | 志一 | 卷20–40 | 64,080 |
-| 三 | 志二 | 卷41–60 | 54,990 |
-| 四 | 志三 | 卷61–85 | 59,975 |
-| 五 | 列傳一 | 卷86–116 | 61,259 |
+共 1 个成品 PDF，约 973页。PDF 已内嵌字体，可直接阅读。
 
-合计：116 卷 / 303,915 字 / 973 页。
-
-## 校勘说明
-
-- **丢字 0**：扩展区字均正确映射（𫄙→部、𬤇→弥里等），无遗漏
-- **缺字 46**：均为字体不支持的扩展区 B/G 字（𫄙 34处因字体无字形显示缺，𨱎/𧫎各1处）
-- **多字 0**：无多余字符引入
-- **溢出 0**：无排版溢出
-- **目录异常 0**
-
-## 代码结构
+## 目录结构
 
 ```
-辽史/
-├── fetch_wiki.py        # 维基文库抓取
-├── parse_jinshi.py      # 解析器（→vols.json）
-├── scan_pua.py          # PUA/扩展区扫描
-├── pua_map_liaoshi.py   # 辽史 PU A定字
-├── ext_map_liaoshi.py   # 扩展区定字（28条，国网URL标注）
-├── build_quanben.py     # tex生成
-├── build_par.py         # 第二轮编译
-├── check_quanben.py     # 验收
-├── make_preview.py      # 预览图
-├── push_jinshi_api.py   # GitHub推送
-└── vols.json            # 解析结果
+模板/      zhvt-classic.cls + yshs.png（版式模板与钤印）
+tex/      6 个 LaTeX 源文件（合订母本 + 分篇）
+脚本/      底本→tex→编译→装配→目录→验收全流程脚本
+成品/      合订 PDF + 封面总目录 PDF
 ```
 
-## 证据规范
+## 字体依赖（重编时需要）
 
-所有扩展区定字均直引 sinology.cn URL，不在通用标签后缀。
+均在 `模板/zhvt-classic.cls` 中设置，路径为本机安装位置：
+
+| 用途 | 字体 | 获取 |
+|---|---|---|
+| 正文 | 源明体 GenRyuMin2TW | 开源字体，可自行下载安装 |
+| 题注/夹注 | 仿宋 `simfang.ttf` | Windows 系统字体 |
+
+> 若他机路径不同，需修改 cls 中的 `FontSpec` 路径或改用系统字体名调用。
+
+## 重编方法
+
+```bash
+xelatex -cnf-line=pool_size=12000000 -interaction=nonstopmode -halt-on-error <篇名>.tex
+# 两遍编译使 aux 稳定；目录册需从成品书口回查页码后生成
+```
+
+`pool_size=12000000` 不可省——本工程 TikZ 记录量大，默认池会溢出。目录页码必须从成品 PDF 书口回查，不能依赖 flowfram 中偏早展开的 `\zhnum{page}`。详见 `脚本/` 下各脚本。
+
+## 底本与版权
+
+- 《辽史》原文为公有领域；仓库 `.tex` 中所录文字系以公版原文为底、由本项目独立整理句读，未复制任何现代点校出版物的文本与标点。
+- 本项目的句读、排版源码与成品 PDF 以 CC BY-NC-SA 4.0 授权发布，详见根目录 [LICENSE](LICENSE)。
+- `模板/zhvt-classic.cls` 版权归原作者所有，按其自有声明授权。
